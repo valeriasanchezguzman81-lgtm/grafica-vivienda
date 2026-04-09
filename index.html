@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modo Presentación - Gráfica Interactiva</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: white; /* Fondo neutro para diapositivas */
+            font-family: 'Inter', sans-serif;
+        }
+        .container {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="mb-4">
+        <h1 class="text-4xl font-bold text-slate-800">Distribución de Antigüedad</h1>
+        <p class="text-xl text-slate-500 font-light">Variable: housing_median_age</p>
+    </div>
+    
+    <div class="flex-grow relative">
+        <canvas id="housingChart"></canvas>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        const ctx = document.getElementById('housingChart').getContext('2d');
+        
+        const gradient = ctx.createLinearGradient(0, 0, 0, 600);
+        gradient.addColorStop(0, 'rgba(79, 70, 229, 0.9)');
+        gradient.addColorStop(1, 'rgba(129, 140, 248, 0.2)');
+
+        const labels = ['1-6', '6-11', '11-16', '16-21', '21-26', '26-31', '31-36', '36-41', '41-46', '46-51'];
+        const dataValues = [580, 940, 1850, 2230, 2050, 1950, 2950, 1550, 1320, 1620];
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataValues,
+                    backgroundColor: gradient,
+                    borderColor: '#4f46e5',
+                    borderWidth: 2,
+                    borderRadius: 5,
+                    barPercentage: 0.95,
+                    categoryPercentage: 0.95
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { font: { size: 16 } }, grid: { display: false } },
+                    y: { ticks: { font: { size: 16 } }, grid: { color: '#f1f5f9' } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: '#1e293b',
+                        titleFont: { size: 18 },
+                        bodyFont: { size: 16 },
+                        padding: 20
+                    }
+                }
+            }
+        });
+    };
+</script>
+
+</body>
+</html>
